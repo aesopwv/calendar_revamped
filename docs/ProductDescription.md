@@ -16,6 +16,8 @@
 | Google maps API    | Using google maps API to display locations on events       | P3   |
 | Day, Month, Year views    | Different views for each measure of time      | P0      |
 | Themes   | Different themes, possibly custom ones   | P4   |
+| Authentication Tokens    | Tokens for users to stay logged in over longer periods of time    | P0    |
+| Accounts    | Personalized account for each person, with events saved to that account, savable settings    | P0    |
 
 ## Out of scope
 - The calendar will be run locally, meaning it won't be able to be used across computers

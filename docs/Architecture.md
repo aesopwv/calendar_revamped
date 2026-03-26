@@ -3,15 +3,47 @@
 ## Overview
 This is a relatively basic application with html pages for the front end and javascript for the backend, using node to create a server, express to help create endpoints, and a MariaDB MySql database to store data.
 
-## System Diagrams
-link: ![IMG_6917](/content/1774024471168-IMG_6917.jpeg)
-
 ## Components
 HTML Front end
 Express assisted API endpoints
 MariaDB MySql Database
 
-## Data Flow
+## **Authentication Flow**
+
+### Login
+```mermaid
+sequenceDiagram
+participant A as User
+participant B as Login
+participant C as Database
+A->>B: Logs in (username, password)
+B->>C: Checks for username + password
+C->>B: Creates auth token + refresh token
+B->>B: Check token
+B->>A: User is logged in
+```
+### Refresh
+```mermaid
+sequenceDiagram
+participant A as User
+participant B as Login
+participant C as Database
+A->>B: User refreshes
+B->>C: Check for refresh token
+C->>A: Token is valid: redirect to home page
+C-->> A: Token is invalid: redirect to login
+```
+### Log out
+```mermaid
+sequenceDiagram
+participant A as User
+participant B as Login
+participant C as Database
+A->>B: User logs out
+B->>C: Tokens are deleted
+C->>A: r=Redirect to login
+```
+## **Data Flow**
 
 ### Create
 1. Client sends data as POST /resource request with data in JSON format
@@ -67,4 +99,11 @@ graph TD
 ```
 
 ## External Dependencies
-Google Maps API
+> Google Maps API
+-Used to display location of event in browser
+
+> JWT (json web token)
+-Used to authenticate users
+
+> bcrypt
+-Password hashing
