@@ -1,12 +1,12 @@
 # Architecture
 
 ## Overview
-This is a relatively basic application with html pages for the front end and javascript for the backend, using node to create a server, express to help create endpoints, and a MariaDB MySql database to store data.
+This is a relatively basic application with html pages for the front end and javascript for the backend, using node to create a server, express to help create endpoints, and a MariaDB MySql database to store data. Users will be able to create accounts, and will have authentication tokens to ensure security.
 
 ## Components
-HTML Front end
-Express assisted API endpoints
-MariaDB MySql Database
+- HTML Front end
+- Express API endpoints
+- MariaDB MySql Database
 
 ## **Authentication Flow**
 
@@ -22,22 +22,12 @@ C->>B: Creates auth token + refresh token
 B->>B: Check token
 B->>A: User is logged in
 ```
-### Refresh
-```mermaid
-sequenceDiagram
-participant A as User
-participant B as Login
-participant C as Database
-A->>B: User refreshes
-B->>C: Check for refresh token
-C->>A: Token is valid: redirect to home page
-C-->> A: Token is invalid: redirect to login
-```
+
 ### Log out
 ```mermaid
 sequenceDiagram
 participant A as User
-participant B as Login
+participant B as Log out
 participant C as Database
 A->>B: User logs out
 B->>C: Tokens are deleted
@@ -66,11 +56,9 @@ graph TD
 ```mermaid
 graph TD
     A[parameters] --> B[database]
-    B --> C{unchecked data}
-    C --> |Yes| D{data meets parameters}
-    D --> |Yes| E[add to response body]
-    D--> |No| B
-    C --> |No| F[return data]
+    B --> C{data meets parameters}
+    C --> |Yes| E[add to response body]
+    C--> |No| B
 ```
 
 ### Update
@@ -100,10 +88,10 @@ graph TD
 
 ## External Dependencies
 > Google Maps API
--Used to display location of event in browser
+- Used to display location of event in browser
 
 > JWT (json web token)
--Used to authenticate users
+- Used to authenticate users
 
 > bcrypt
--Password hashing
+- Password hashing
