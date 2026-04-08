@@ -18,7 +18,7 @@ participant B as Login
 participant C as Database
 A->>B: Logs in (username, password)
 B->>C: Checks for username + password
-C->>B: Creates auth token + refresh token
+C->>B: Creates auth token
 B->>B: Check token
 B->>A: User is logged in
 ```
@@ -31,7 +31,7 @@ participant B as Log out
 participant C as Database
 A->>B: User logs out
 B->>C: Tokens are deleted
-C->>A: r=Redirect to login
+C->>A: Redirect to login
 ```
 ## **Data Flow**
 
@@ -58,6 +58,7 @@ graph TD
     A[parameters] --> B[database]
     B --> C{data meets parameters}
     C --> |Yes| E[add to response body]
+    E --> B
     C--> |No| B
 ```
 

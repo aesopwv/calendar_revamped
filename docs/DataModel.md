@@ -1,8 +1,8 @@
 # Data Model
 
 ## Entity Overview
-> user
-> event
+- user
+- event
 
 ## Entity Definitions
 
